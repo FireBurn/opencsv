@@ -214,9 +214,19 @@ public class CSVParserBuilder {
     
     /**
      * @return The null field indicator.
+     * @deprecated As of 5.11.3, replaced by {@link #getNullFieldIndicator()}.
      */
+    @Deprecated
     public CSVReaderNullFieldIndicator nullFieldIndicator() {
         return nullFieldIndicator;
     }
-    
+
+    /**
+     * @return The null field indicator.
+     * @since 5.11.3
+     */
+    public CSVReaderNullFieldIndicator getNullFieldIndicator() {
+        return nullFieldIndicator;
+    }
 }
+

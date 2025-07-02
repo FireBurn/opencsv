@@ -35,7 +35,7 @@ public class CSVParserBuilderTest {
       assertEquals(
               ICSVParser.DEFAULT_IGNORE_QUOTATIONS,
               builder.isIgnoreQuotations());
-       assertEquals(CSVReaderNullFieldIndicator.NEITHER, builder.nullFieldIndicator());
+       assertEquals(CSVReaderNullFieldIndicator.NEITHER, builder.getNullFieldIndicator());
 
        CSVParser parser = builder.build();
       assertEquals(
