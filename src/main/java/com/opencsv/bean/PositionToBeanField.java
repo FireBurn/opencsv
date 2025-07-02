@@ -90,7 +90,7 @@ public class PositionToBeanField<T> extends AbstractFieldMapEntry<String, Intege
                                 max = maxIndex;
                             }
                         }
-                        range = Range.between(min, max);
+                        range = Range.of(min, max);
                     }
                     else {
                         range = Range.is(Integer.valueOf(r));
@@ -107,16 +107,16 @@ public class PositionToBeanField<T> extends AbstractFieldMapEntry<String, Intege
                         }
                         else {
                             if(next.isOverlappedBy(range)) {
-                                range = Range.between(
+                                range = Range.of(
                                         Math.min(next.getMinimum(), range.getMinimum()),
                                         Math.max(next.getMaximum(), range.getMaximum()));
                                 it.remove();
                             }
                             else if(next.getMaximum()+1 == range.getMinimum()) {
-                                range = Range.between(next.getMinimum(), range.getMaximum());
+                                range = Range.of(next.getMinimum(), range.getMaximum());
                             }
                             else if(range.getMaximum()+1 == next.getMinimum()) {
-                                range = Range.between(range.getMinimum(), next.getMaximum());
+                                range = Range.of(range.getMinimum(), next.getMaximum());
                             }
                         }
                     }
@@ -159,7 +159,7 @@ public class PositionToBeanField<T> extends AbstractFieldMapEntry<String, Intege
                     rangeIterator.set(Range.is(r.getMinimum()));
                 }
                 else {
-                    rangeIterator.set(Range.between(r.getMinimum(), maxIndex));
+                    rangeIterator.set(Range.of(r.getMinimum(), maxIndex));
                 }
             }
         }

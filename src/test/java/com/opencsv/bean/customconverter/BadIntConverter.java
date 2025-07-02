@@ -21,7 +21,7 @@ import com.opencsv.bean.AbstractBeanField;
  * The sole purpose of this converter is to throw an exception on instantiation.
  * @author Andrew Rucker Jones
  */
-public class BadIntConverter extends AbstractBeanField {
+public class BadIntConverter extends AbstractBeanField<Object, Object> {
 
     private BadIntConverter() {
         // Throws an exception because access is private

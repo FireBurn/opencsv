@@ -183,15 +183,16 @@ public class CsvReaderHeaderAwareTest {
     public void shouldInitialiseHeaderWithCompleteConstructor() throws IOException, CsvValidationException {
         ICSVParser parser = mock(ICSVParser.class);
         when(parser.parseLineMulti(anyString())).thenReturn(new String[]{"myHeader"});
-        CSVReaderHeaderAware reader = new CSVReaderHeaderAware(createReader(), 0, parser, false, false, 1, Locale.getDefault(),
+        try (CSVReaderHeaderAware reader = new CSVReaderHeaderAware(createReader(), 0, parser, false, false, 1, Locale.getDefault(),
                 new LineValidatorAggregator(), new RowValidatorAggregator(), new RowProcessor() {
             @Override
             public String processColumnItem(String column) {return column;}
 
             @Override
             public void processRow(String[] row) {}
-        });
-        assertThat(reader.readMap().keySet().iterator().next(), is("myHeader"));
+        })) {
+            assertThat(reader.readMap().keySet().iterator().next(), is("myHeader"));
+        }
     }
 
     private StringReader createReader() {

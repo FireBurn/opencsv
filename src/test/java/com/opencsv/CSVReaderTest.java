@@ -340,14 +340,14 @@ public class CSVReaderTest {
     public void testNormalParsedLine() throws IOException, CsvValidationException {
         mockDataBuilder.addDataRow("a,1234567,c");// a,1234,c
 
-        CSVReader c = new CSVReader(mockDataBuilder.buildStringReader());
+        try (CSVReader c = new CSVReader(mockDataBuilder.buildStringReader())) {
+            String[] nextLine = c.readNext();
+            assertEquals(3, nextLine.length);
 
-        String[] nextLine = c.readNext();
-        assertEquals(3, nextLine.length);
-
-        assertEquals("a", nextLine[0]);
-        assertEquals("1234567", nextLine[1]);
-        assertEquals("c", nextLine[2]);
+            assertEquals("a", nextLine[0]);
+            assertEquals("1234567", nextLine[1]);
+            assertEquals("c", nextLine[2]);
+        }
     }
 
 
@@ -428,24 +428,24 @@ public class CSVReaderTest {
     public void testEscapedQuote() throws IOException, CsvValidationException {
         mockDataBuilder.addDataRow("a,\"123\\\"4567\",c");// a,123"4",c
 
-        CSVReader c = new CSVReader(mockDataBuilder.buildStringReader());
+        try (CSVReader c = new CSVReader(mockDataBuilder.buildStringReader())) {
+            String[] nextLine = c.readNext();
+            assertEquals(3, nextLine.length);
 
-        String[] nextLine = c.readNext();
-        assertEquals(3, nextLine.length);
-
-        assertEquals("123\"4567", nextLine[1]);
+            assertEquals("123\"4567", nextLine[1]);
+        }
     }
 
     @Test
     public void testEscapedEscape() throws IOException, CsvValidationException {
         mockDataBuilder.addDataRow("a,\"123\\\\4567\",c");// a,123"4",c
 
-        CSVReader c = new CSVReader(mockDataBuilder.buildStringReader());
+        try (CSVReader c = new CSVReader(mockDataBuilder.buildStringReader())) {
+            String[] nextLine = c.readNext();
+            assertEquals(3, nextLine.length);
 
-        String[] nextLine = c.readNext();
-        assertEquals(3, nextLine.length);
-
-        assertEquals("123\\4567", nextLine[1]);
+            assertEquals("123\\4567", nextLine[1]);
+        }
     }
 
 
@@ -460,15 +460,15 @@ public class CSVReaderTest {
     public void testSingleQuoteWhenDoubleQuoteIsQuoteChar() throws IOException, CsvValidationException {
         mockDataBuilder.addDataRow("a,'',c");// a,'',c
 
-        CSVReader c = new CSVReader(mockDataBuilder.buildStringReader());
+        try (CSVReader c = new CSVReader(mockDataBuilder.buildStringReader())) {
+            String[] nextLine = c.readNext();
+            assertEquals(3, nextLine.length);
 
-        String[] nextLine = c.readNext();
-        assertEquals(3, nextLine.length);
-
-        assertEquals("a", nextLine[0]);
-        assertEquals(2, nextLine[1].length());
-        assertEquals("''", nextLine[1]);
-        assertEquals("c", nextLine[2]);
+            assertEquals("a", nextLine[0]);
+            assertEquals(2, nextLine[1].length());
+            assertEquals("''", nextLine[1]);
+            assertEquals("c", nextLine[2]);
+        }
     }
 
     /**
@@ -550,14 +550,14 @@ public class CSVReaderTest {
     public void testIssue2992134OutOfPlaceQuotes() throws IOException, CsvValidationException {
         mockDataBuilder.addDataRow("a,b,c,ddd\\\"eee\nf,g,h,\"iii,jjj\"");
 
-        CSVReader c = new CSVReader(mockDataBuilder.buildStringReader());
+        try (CSVReader c = new CSVReader(mockDataBuilder.buildStringReader())) {
+            String[] nextLine = c.readNext();
 
-        String[] nextLine = c.readNext();
-
-        assertEquals("a", nextLine[0]);
-        assertEquals("b", nextLine[1]);
-        assertEquals("c", nextLine[2]);
-        assertEquals("ddd\"eee", nextLine[3]);
+            assertEquals("a", nextLine[0]);
+            assertEquals("b", nextLine[1]);
+            assertEquals("c", nextLine[2]);
+            assertEquals("ddd\"eee", nextLine[3]);
+        }
     }
 
     @Test
@@ -662,23 +662,24 @@ public class CSVReaderTest {
     public void attemptToReadCloseStreamReturnsNull() throws IOException, CsvValidationException {
         BufferedReader bufferedReader = new BufferedReader(new StringReader(""));
         bufferedReader.close();
-        CSVReader csvReader = new CSVReader(bufferedReader);
-        assertNull(csvReader.readNext());
+        try (CSVReader csvReader = new CSVReader(bufferedReader)) {
+            assertNull(csvReader.readNext());
+        }
     }
 
     @Test
     public void testIssue102() throws IOException, CsvValidationException {
-        CSVReader csvReader = new CSVReader(new StringReader("\"\",a\n\"\",b\n"));
+        try (CSVReader csvReader = new CSVReader(new StringReader("\"\",a\n\"\",b\n"))) {
+            String[] firstRow = csvReader.readNext();
+            assertEquals(2, firstRow.length);
+            assertTrue(firstRow[0].isEmpty());
+            assertEquals("a", firstRow[1]);
 
-        String[] firstRow = csvReader.readNext();
-        assertEquals(2, firstRow.length);
-        assertTrue(firstRow[0].isEmpty());
-        assertEquals("a", firstRow[1]);
-
-        String[] secondRow = csvReader.readNext();
-        assertEquals(2, secondRow.length);
-        assertTrue(secondRow[0].isEmpty());
-        assertEquals("b", secondRow[1]);
+            String[] secondRow = csvReader.readNext();
+            assertEquals(2, secondRow.length);
+            assertTrue(secondRow[0].isEmpty());
+            assertEquals("b", secondRow[1]);
+        }
     }
 
     @Test
@@ -773,13 +774,16 @@ public class CSVReaderTest {
     public void testReadMultilineClosingQuoteMissing() throws CsvValidationException {
         final String part1 = "This,is,a,\"";
         final String part2 = "test\na,test";
-        CSVReader r = new CSVReader(new StringReader(part1+part2));
-        try {
-            r.readNext();
-            fail("Exception should have been thrown.");
-        }
-        catch(IOException e) {
-            assertTrue(e.getMessage().contains(part2));
+        try (CSVReader r = new CSVReader(new StringReader(part1+part2))) {
+            try {
+                r.readNext();
+                fail("Exception should have been thrown.");
+            }
+            catch(IOException e) {
+                assertTrue(e.getMessage().contains(part2));
+            }
+        } catch (IOException _ex) {
+            fail("No exception should have been thrown.");
         }
     }
     

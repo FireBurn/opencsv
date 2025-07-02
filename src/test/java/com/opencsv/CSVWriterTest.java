@@ -241,7 +241,7 @@ public class CSVWriterTest {
     * Test writing from a list.
     */
    @Test
-   public void testWriteAllObjects() {
+   public void testWriteAllObjects() throws IOException {
 
       List<String[]> allElements = new ArrayList<>(3);
       String[] line1 = "Name#Phone#Email".split("#");
@@ -252,9 +252,9 @@ public class CSVWriterTest {
       allElements.add(line3);
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.writeAll(allElements, false);
-
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.writeAll(allElements, false);
+      }
       String result = sw.toString();
       String[] lines = result.split("\n");
 
@@ -305,11 +305,12 @@ public class CSVWriterTest {
     * Tests the ability for the writer to apply quotes only where strings contain the separator, escape, quote or new line characters.
     */
    @Test
-   public void testIntelligentQuotes() {
+   public void testIntelligentQuotes() throws IOException {
       String[] line = {"1", "Foo", "With,Separator", "Line\nBreak", "Hello \"Foo Bar\" World", "Bar"};
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.writeNext(line, false);
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.writeNext(line, false);
+      }
       String result = sw.toString();
 
       assertEquals("1,Foo,\"With,Separator\",\"Line\nBreak\",\"Hello \"\"Foo Bar\"\" World\",Bar\n", result);
@@ -320,12 +321,13 @@ public class CSVWriterTest {
     * Test null values.
     */
    @Test
-   public void testNullValues() {
+   public void testNullValues() throws IOException {
 
       String[] line = {"Foo", null, "Bar", "baz"};
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.writeNext(line);
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.writeNext(line);
+      }
       String result = sw.toString();
 
       assertEquals("\"Foo\",,\"Bar\",\"baz\"\n", result);
@@ -356,6 +358,7 @@ public class CSVWriterTest {
 
    }
 
+   @SuppressWarnings("resource")
    @Test
    public void flushWillThrowIOException() {
       String[] line = {"Foo", "bar's"};
@@ -365,6 +368,7 @@ public class CSVWriterTest {
       Assertions.assertThrows(IOException.class, csvw::flush);
    }
 
+   @SuppressWarnings("resource")
    @Test
    public void flushQuietlyWillNotThrowException() {
       String[] line = {"Foo", "bar's"};
@@ -483,17 +487,17 @@ public class CSVWriterTest {
       String[] value = {"v1", "v2", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
+          int linesWritten = csvw.writeAll(rs, true); // don't need a result set since I am mocking the result.
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      int linesWritten = csvw.writeAll(rs, true); // don't need a result set since I am mocking the result.
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
-
-      assertNotNull(result);
-      assertEquals("\"Foo\",\"Bar\",\"baz\"\n\"v1\",\"v2\",\"v3\"\n", result);
-      assertEquals(2, linesWritten);
+          assertNotNull(result);
+          assertEquals("\"Foo\",\"Bar\",\"baz\"\n\"v1\",\"v2\",\"v3\"\n", result);
+          assertEquals(2, linesWritten);
+      }
    }
 
    @Test
@@ -502,17 +506,17 @@ public class CSVWriterTest {
       String[] value = {"v1", "v2", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
+          int linesWritten = csvw.writeAll(rs, true, false, false); // don't need a result set since I am mocking the result.
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      int linesWritten = csvw.writeAll(rs, true, false, false); // don't need a result set since I am mocking the result.
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
-
-      assertNotNull(result);
-      assertEquals("Foo,Bar,baz\nv1,v2,v3\n", result);
-      assertEquals(2, linesWritten);
+          assertNotNull(result);
+          assertEquals("Foo,Bar,baz\nv1,v2,v3\n", result);
+          assertEquals(2, linesWritten);
+      }
    }
 
    @Test
@@ -521,18 +525,19 @@ public class CSVWriterTest {
       String[] value = {"v1", "v2", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.setResultService(new ResultSetHelperService());
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.setResultService(new ResultSetHelperService());
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 3);
+          ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 3);
 
-      int linesWritten = csvw.writeAll(rs, true); // don't need a result set since I am mocking the result.
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
+          int linesWritten = csvw.writeAll(rs, true); // don't need a result set since I am mocking the result.
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      assertNotNull(result);
-      assertEquals("\"Foo\",\"Bar\",\"baz\"\n\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n", result);
-      assertEquals(4, linesWritten);
+          assertNotNull(result);
+          assertEquals("\"Foo\",\"Bar\",\"baz\"\n\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n", result);
+          assertEquals(4, linesWritten);
+      }
    }
 
    @Test
@@ -541,18 +546,19 @@ public class CSVWriterTest {
       String[] value = {"v1", "v2", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.setResultService(new ResultSetHelperService());
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.setResultService(new ResultSetHelperService());
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
+          ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
 
-      int linesWritten = csvw.writeAll(rs, false); // don't need a result set since I am mocking the result.
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
+          int linesWritten = csvw.writeAll(rs, false); // don't need a result set since I am mocking the result.
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      assertNotNull(result);
-      assertEquals("\"v1\",\"v2\",\"v3\"\n", result);
-      assertEquals(1, linesWritten);
+          assertNotNull(result);
+          assertEquals("\"v1\",\"v2\",\"v3\"\n", result);
+          assertEquals(1, linesWritten);
+      }
    }
 
    @Test
@@ -561,18 +567,19 @@ public class CSVWriterTest {
       String[] value = {"v1", "v2", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.setResultService(new ResultSetHelperService());
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.setResultService(new ResultSetHelperService());
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
+          ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
 
-      int linesWritten = csvw.writeAll(rs, false, false, false); // don't need a result set since I am mocking the result.
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
+          int linesWritten = csvw.writeAll(rs, false, false, false); // don't need a result set since I am mocking the result.
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      assertNotNull(result);
-      assertEquals("v1,v2,v3\n", result);
-      assertEquals(1, linesWritten);
+          assertNotNull(result);
+          assertEquals("v1,v2,v3\n", result);
+          assertEquals(1, linesWritten);
+      }
    }
 
    @Test
@@ -581,19 +588,20 @@ public class CSVWriterTest {
       String[] value = {"v1", "v2", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.setResultService(new ResultSetHelperService());
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.setResultService(new ResultSetHelperService());
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 3);
+          ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 3);
 
-      int linesWritten = csvw.writeAll(rs, false); // don't need a result set since I am mocking the result.
+          int linesWritten = csvw.writeAll(rs, false); // don't need a result set since I am mocking the result.
 
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      assertNotNull(result);
-      assertEquals("\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n", result);
-      assertEquals(3, linesWritten);
+          assertNotNull(result);
+          assertEquals("\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n\"v1\",\"v2\",\"v3\"\n", result);
+          assertEquals(3, linesWritten);
+      }
    }
 
    @Test
@@ -602,18 +610,19 @@ public class CSVWriterTest {
       String[] value = {"v1         ", "v2 ", "v3"};
 
       StringWriter sw = new StringWriter();
-      ICSVWriter csvw = new CSVWriter(sw);
-      csvw.setResultService(new ResultSetHelperService());
+      try (ICSVWriter csvw = new CSVWriter(sw)) {
+        csvw.setResultService(new ResultSetHelperService());
 
-      ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
+          ResultSet rs = MockResultSetBuilder.buildResultSet(header, value, 1);
 
-      int linesWritten = csvw.writeAll(rs, true, true); // don't need a result set since I am mocking the result.
-      assertFalse(csvw.checkError());
-      String result = sw.toString();
+          int linesWritten = csvw.writeAll(rs, true, true); // don't need a result set since I am mocking the result.
+          assertFalse(csvw.checkError());
+          String result = sw.toString();
 
-      assertNotNull(result);
-      assertEquals("\"Foo\",\"Bar\",\"baz\"\n\"v1\",\"v2\",\"v3\"\n", result);
-      assertEquals(2, linesWritten);
+          assertNotNull(result);
+          assertEquals("\"Foo\",\"Bar\",\"baz\"\n\"v1\",\"v2\",\"v3\"\n", result);
+          assertEquals(2, linesWritten);
+      }
    }
 
    @Test

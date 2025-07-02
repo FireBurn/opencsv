@@ -184,10 +184,10 @@ abstract public class AbstractBeanField<T, I> implements BeanField<T, I> {
 
     private String preProcessValue(PreAssignmentProcessor processor, String value) throws CsvValidationException {
         try {
-            StringProcessor stringProcessor = processor.processor().newInstance();
+            StringProcessor stringProcessor = processor.processor().getDeclaredConstructor().newInstance();
             stringProcessor.setParameterString(processor.paramString());
             return stringProcessor.processString(value);
-        } catch (InstantiationException | IllegalAccessException e) {
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
             throw new CsvValidationException(String.format(
                     ResourceBundle.getBundle(ICSVParser.DEFAULT_BUNDLE_NAME, errorLocale)
                             .getString("validator.instantiation.impossible"),
@@ -197,10 +197,10 @@ abstract public class AbstractBeanField<T, I> implements BeanField<T, I> {
 
     private void validateValue(PreAssignmentValidator validator, String value) throws CsvValidationException {
         try {
-            StringValidator stringValidator = validator.validator().newInstance();
+            StringValidator stringValidator = validator.validator().getDeclaredConstructor().newInstance();
             stringValidator.setParameterString(validator.paramString());
             stringValidator.validate(value, this);
-        } catch (InstantiationException | IllegalAccessException e) {
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
             throw new CsvValidationException(String.format(
                     ResourceBundle.getBundle(ICSVParser.DEFAULT_BUNDLE_NAME, errorLocale)
                             .getString("validator.instantiation.impossible"),

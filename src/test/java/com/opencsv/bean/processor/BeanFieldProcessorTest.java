@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@SuppressWarnings("unused")
 public class BeanFieldProcessorTest {
     private static final String GOOD_NAME = "A good name";
     private static final String GOOD_ID_STRING = "256";

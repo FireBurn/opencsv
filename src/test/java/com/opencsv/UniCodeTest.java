@@ -50,102 +50,109 @@ public class UniCodeTest {
 
    @Test
    public void runUniCodeThroughCSVReader() throws IOException, CsvValidationException {
-      CSVReader reader = new CSVReader(new StringReader(COMPOUND_STRING));
-      String[] items = reader.readNext();
-      assertEquals(2, items.length);
-      assertEquals(FIRST_STRING, items[0]);
-      assertEquals(SECOND_STRING, items[1]);
-      assertArrayEquals(UNICODE_ARRAY, items);
+      try (CSVReader reader = new CSVReader(new StringReader(COMPOUND_STRING))) {
+        String[] items = reader.readNext();
+          assertEquals(2, items.length);
+          assertEquals(FIRST_STRING, items[0]);
+          assertEquals(SECOND_STRING, items[1]);
+          assertArrayEquals(UNICODE_ARRAY, items);
+      }
    }
 
    @Test
-   public void runUniCodeThroughCSVWriter() {
+   public void runUniCodeThroughCSVWriter() throws IOException {
       StringWriter sw = new StringWriter();
-      ICSVWriter writer = new CSVWriter(sw);
-      writer.writeNext(UNICODE_ARRAY);
+      try (ICSVWriter writer = new CSVWriter(sw)) {
+        writer.writeNext(UNICODE_ARRAY);
+      }
       assertEquals(COMPOUND_STRING_WITH_QUOTES.trim(), sw.toString().trim());
    }
 
    @Test
-   public void runASCIIThroughCSVWriter() {
+   public void runASCIIThroughCSVWriter() throws IOException {
       StringWriter sw = new StringWriter();
-      ICSVWriter writer = new CSVWriter(sw);
-      writer.writeNext(ASCII_ARRAY);
+      try (ICSVWriter writer = new CSVWriter(sw)) {
+        writer.writeNext(ASCII_ARRAY);
+      }
       assertEquals(ASCII_STRING_WITH_QUOTES.trim(), sw.toString().trim());
    }
 
    @Test
    public void writeThenReadAscii() throws IOException, CsvValidationException {
       StringWriter sw = new StringWriter();
-      ICSVWriter writer = new CSVWriter(sw);
-      writer.writeNext(ASCII_ARRAY);
-
-      CSVReader reader = new CSVReader(new StringReader(sw.toString()));
-      String[] items = reader.readNext();
-      assertEquals(2, items.length);
-      assertArrayEquals(ASCII_ARRAY, items);
+      try (ICSVWriter writer = new CSVWriter(sw)) {
+        writer.writeNext(ASCII_ARRAY);
+      }
+      try (CSVReader reader = new CSVReader(new StringReader(sw.toString()))) {
+        String[] items = reader.readNext();
+          assertEquals(2, items.length);
+          assertArrayEquals(ASCII_ARRAY, items);
+      }
    }
 
    @Test
    public void writeThenReadTwiceAscii() throws IOException, CsvException {
       StringWriter sw = new StringWriter();
-      ICSVWriter writer = new CSVWriter(sw);
-      writer.writeNext(ASCII_ARRAY);
-      writer.writeNext(ASCII_ARRAY);
+      try (ICSVWriter writer = new CSVWriter(sw)) {
+        writer.writeNext(ASCII_ARRAY);
+          writer.writeNext(ASCII_ARRAY);
+      }
+      try (CSVReader reader = new CSVReader(new StringReader(sw.toString()))) {
+        List<String[]> lines = reader.readAll();
+          assertEquals(2, lines.size());
 
-      CSVReader reader = new CSVReader(new StringReader(sw.toString()));
-      List<String[]> lines = reader.readAll();
-      assertEquals(2, lines.size());
-
-      String[] items = lines.get(0);
-      assertEquals(2, items.length);
-      assertArrayEquals(ASCII_ARRAY, items);
+          String[] items = lines.get(0);
+          assertEquals(2, items.length);
+          assertArrayEquals(ASCII_ARRAY, items);
 
 
-      items = lines.get(1);
-      assertEquals(2, items.length);
-      assertArrayEquals(ASCII_ARRAY, items);
+          items = lines.get(1);
+          assertEquals(2, items.length);
+          assertArrayEquals(ASCII_ARRAY, items);
+      }
    }
 
    @Test
    public void writeThenReadTwiceUnicode() throws IOException, CsvException {
       StringWriter sw = new StringWriter();
-      ICSVWriter writer = new CSVWriter(sw);
-      writer.writeNext(UNICODE_ARRAY);
-      writer.writeNext(UNICODE_ARRAY);
+      try (ICSVWriter writer = new CSVWriter(sw)) {
+        writer.writeNext(UNICODE_ARRAY);
+          writer.writeNext(UNICODE_ARRAY);
+      }
+      try (CSVReader reader = new CSVReader(new StringReader(sw.toString()))) {
+        List<String[]> lines = reader.readAll();
+          assertEquals(2, lines.size());
 
-      CSVReader reader = new CSVReader(new StringReader(sw.toString()));
-      List<String[]> lines = reader.readAll();
-      assertEquals(2, lines.size());
-
-      String[] items = lines.get(0);
-      assertEquals(2, items.length);
-      assertArrayEquals(UNICODE_ARRAY, items);
+          String[] items = lines.get(0);
+          assertEquals(2, items.length);
+          assertArrayEquals(UNICODE_ARRAY, items);
 
 
-      items = lines.get(1);
-      assertEquals(2, items.length);
-      assertArrayEquals(UNICODE_ARRAY, items);
+          items = lines.get(1);
+          assertEquals(2, items.length);
+          assertArrayEquals(UNICODE_ARRAY, items);
+      }
    }
 
    @Test
    public void writeThenReadTwiceMixedUnicode() throws IOException, CsvException {
       StringWriter sw = new StringWriter();
-      ICSVWriter writer = new CSVWriter(sw);
-      writer.writeNext(MIXED_ARRAY);
-      writer.writeNext(MIXED_ARRAY);
+      try (ICSVWriter writer = new CSVWriter(sw)) {
+        writer.writeNext(MIXED_ARRAY);
+          writer.writeNext(MIXED_ARRAY);
+      }
+      try (CSVReader reader = new CSVReader(new StringReader(sw.toString()))) {
+        List<String[]> lines = reader.readAll();
+          assertEquals(2, lines.size());
 
-      CSVReader reader = new CSVReader(new StringReader(sw.toString()));
-      List<String[]> lines = reader.readAll();
-      assertEquals(2, lines.size());
-
-      String[] items = lines.get(0);
-      assertEquals(4, items.length);
-      assertArrayEquals(MIXED_ARRAY, items);
+          String[] items = lines.get(0);
+          assertEquals(4, items.length);
+          assertArrayEquals(MIXED_ARRAY, items);
 
 
-      items = lines.get(1);
-      assertEquals(4, items.length);
-      assertArrayEquals(MIXED_ARRAY, items);
+          items = lines.get(1);
+          assertEquals(4, items.length);
+          assertArrayEquals(MIXED_ARRAY, items);
+      }
    }
 }

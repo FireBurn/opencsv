@@ -71,6 +71,7 @@ public class ExceptionHandlerTest {
         BufferedReader inFile = Files.newBufferedReader(FileSystems.getDefault().getPath("src/test/resources/testinputcase85.csv"));
         String goodLine = inFile.readLine();
         String badLine = inFile.readLine();
+        inFile.close();
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < 5; i++) {
             sb.append(badLine);

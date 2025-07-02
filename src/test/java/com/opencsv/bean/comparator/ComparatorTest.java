@@ -21,6 +21,7 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
+@SuppressWarnings("deprecation")
 public class ComparatorTest {
 
     @Test

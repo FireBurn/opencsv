@@ -1,7 +1,6 @@
 package com.opencsv.bean;
 
 import com.opencsv.CSVReader;
-import com.opencsv.enums.CSVReaderNullFieldIndicator;
 import org.junit.jupiter.api.Test;
 
 import java.io.StringReader;

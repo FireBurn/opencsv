@@ -954,6 +954,7 @@ public class AnnotatedMockBeanFull {
     }
 
     /* Private for test case mapping to primitive type with private access and private setter. */
+    @SuppressWarnings("unused")
     private void setLongPrimitiveDefaultLocale(long longPrimitiveDefaultLocale) {
         this.longPrimitiveDefaultLocale = Long.MAX_VALUE - longPrimitiveDefaultLocale;
     }

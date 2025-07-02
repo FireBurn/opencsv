@@ -29,6 +29,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -177,10 +178,10 @@ public class BeanFieldSplit<T, I> extends AbstractBeanField<T, I> {
                 collection = (Collection)EnumSet.noneOf((Class<Enum>)elementType);
             }
             else {
-                collection = collectionType.newInstance();
+                collection = collectionType.getDeclaredConstructor().newInstance();
             }
         }
-        catch(InstantiationException | IllegalAccessException e) {
+        catch(InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
             CsvBeanIntrospectionException csve = new CsvBeanIntrospectionException(
                     String.format(
                             ResourceBundle

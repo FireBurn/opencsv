@@ -57,12 +57,12 @@ public abstract class AbstractMappingStrategy<I, K extends Comparable<K>, C exte
      * per Java release and system configuration).  And being a Set we are noting that each value is unique.
      */
     // This is easier in Java 9 with Set.of()
-    private static final Set<Class> FORBIDDEN_CLASSES_FOR_RECURSION = new HashSet<>(Arrays.asList(Byte.TYPE, Short.TYPE,
+    private static final Set<Class<?>> FORBIDDEN_CLASSES_FOR_RECURSION = new HashSet<>(Arrays.asList(Byte.TYPE, Short.TYPE,
             Integer.TYPE, Float.TYPE, Double.TYPE, Boolean.TYPE, Long.TYPE, Character.TYPE));
 
     /** This is the class of the bean to be manipulated. */
     protected Class<? extends T> type;
-    
+
     /**
      * Maintains a bi-directional mapping between column position(s) and header
      * name.
@@ -197,10 +197,10 @@ public abstract class AbstractMappingStrategy<I, K extends Comparable<K>, C exte
         // Create the root bean and all beans underneath it
         Map<Class<?>, Object> instanceMap = new HashMap<>();
         try {
-            T rootBean = type.newInstance();
+            T rootBean = type.getDeclaredConstructor().newInstance();
             instanceMap.put(type, rootBean);
             createSubordinateBeans(recursiveTypeTree, instanceMap, rootBean);
-        } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | IllegalArgumentException | NoSuchMethodException | SecurityException e) {
             CsvBeanIntrospectionException csve = new CsvBeanIntrospectionException(
                     ResourceBundle.getBundle(
                             ICSVParser.DEFAULT_BUNDLE_NAME,
@@ -214,11 +214,11 @@ public abstract class AbstractMappingStrategy<I, K extends Comparable<K>, C exte
     }
 
     private static void createSubordinateBeans(RecursiveType typeTree, Map<Class<?>, Object> instanceMap, Object containingObject)
-            throws InstantiationException, IllegalAccessException, InvocationTargetException {
+            throws InstantiationException, IllegalAccessException, InvocationTargetException, IllegalArgumentException, NoSuchMethodException, SecurityException {
         for(Map.Entry<FieldAccess<Object>, RecursiveType> entry : typeTree.getRecursiveMembers().entrySet()) {
             Object childObject = entry.getKey().getField(containingObject);
             if(childObject == null) {
-                childObject = entry.getValue().type.newInstance();
+                childObject = entry.getValue().type.getDeclaredConstructor().newInstance();
                 entry.getKey().setField(containingObject, childObject);
             }
             instanceMap.put(entry.getValue().getType(), childObject);
@@ -349,7 +349,7 @@ public abstract class AbstractMappingStrategy<I, K extends Comparable<K>, C exte
         }
         return (T)beanTree.get(type);
     }
-    
+
     /**
      * Sets the class type that is being mapped.
      * Also initializes the mapping between column names and bean fields
@@ -577,10 +577,10 @@ public abstract class AbstractMappingStrategy<I, K extends Comparable<K>, C exte
     protected BeanField<T, K> instantiateCustomConverter(Class<? extends AbstractBeanField<T, K>> converter)
             throws CsvBadConverterException {
         try {
-            BeanField<T, K> c = converter.newInstance();
+            BeanField<T, K> c = converter.getDeclaredConstructor().newInstance();
             c.setErrorLocale(errorLocale);
             return c;
-        } catch (IllegalAccessException | InstantiationException oldEx) {
+        } catch (IllegalAccessException | InstantiationException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException oldEx) {
             CsvBadConverterException newEx =
                     new CsvBadConverterException(converter,
                             String.format(ResourceBundle.getBundle(ICSVParser.DEFAULT_BUNDLE_NAME, errorLocale).getString("custom.converter.invalid"), converter.getCanonicalName()));
@@ -762,8 +762,8 @@ public abstract class AbstractMappingStrategy<I, K extends Comparable<K>, C exte
         // A custom converter always takes precedence if specified.
         if (customConverter != null && !customConverter.equals(AbstractCsvConverter.class)) {
             try {
-                converter = customConverter.newInstance();
-            } catch (IllegalAccessException | InstantiationException oldEx) {
+                converter = customConverter.getDeclaredConstructor().newInstance();
+            } catch (IllegalAccessException | InstantiationException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException oldEx) {
                 CsvBadConverterException newEx =
                         new CsvBadConverterException(customConverter,
                                 String.format(ResourceBundle.getBundle(ICSVParser.DEFAULT_BUNDLE_NAME, errorLocale).getString("custom.converter.invalid"), customConverter.getCanonicalName()));

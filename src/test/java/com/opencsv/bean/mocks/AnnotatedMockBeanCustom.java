@@ -728,6 +728,7 @@ public class AnnotatedMockBeanCustom {
     }
 
     /* Private for test case mapping to private complex type with private setter. */
+    @SuppressWarnings("unused")
     private void setComplexClass3(ComplexClassForCustomAnnotation complexClass3) {
         this.complexClass3 = new ComplexClassForCustomAnnotation();
         this.complexClass3.i = -1;
