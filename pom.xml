@@ -18,23 +18,44 @@
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
 
-        <maven.surefire.version>3.5.3</maven.surefire.version>
-        <maven.site.version>3.12.1
-        </maven.site.version>  <!-- Newer versions changed the directories and does not pick up the current asciidocs -->
-        <jacoco.version>0.8.12</jacoco.version>
-        <maven.javadoc.version>3.6.2</maven.javadoc.version>
-        <maven-assembly-plugin.version>3.6.0</maven-assembly-plugin.version>
-        <commons-lang3.version>3.17.0</commons-lang3.version>
-        <commons-collections4.version>4.5.0</commons-collections4.version>
+        <dep.plugin.maven-surefire.version>3.5.3</dep.plugin.maven-surefire.version>
+        <dep.plugin.maven-site.version>3.12.1</dep.plugin.maven-site.version> <!-- Newer versions changed the directories and does not pick up the current asciidocs -->
+        <dep.plugin.jacoco.version>0.8.12</dep.plugin.jacoco.version>
+        <dep.plugin.maven-javadoc.version>3.6.2</dep.plugin.maven-javadoc.version>
+        <dep.plugin.maven-assembly.version>3.6.0</dep.plugin.maven-assembly.version>
+        <dep.plugin.maven-jar.version>3.3.0</dep.plugin.maven-jar.version>
+        <dep.plugin.maven-enforcer.version>3.4.1</dep.plugin.maven-enforcer.version>
+        <dep.plugin.asciidoctor-maven.version>2.2.4</dep.plugin.asciidoctor-maven.version> <!-- Newer versions are compiled in Java 11 -->
+
+        <dep.plugin.m2e-lifecycle-mapping.version>1.0.0</dep.plugin.m2e-lifecycle-mapping.version>
+        <dep.plugin.maven-checkstyle.version>3.3.1</dep.plugin.maven-checkstyle.version>
+        <dep.plugin.gmavenplus.version>3.0.2</dep.plugin.gmavenplus.version>
+        <dep.plugin.maven-compiler.version>3.11.0</dep.plugin.maven-compiler.version>
+        <dep.plugin.maven-source.version>3.3.0</dep.plugin.maven-source.version>
+        <dep.plugin.maven-gpg.version>3.1.0</dep.plugin.maven-gpg.version>
+        <dep.plugin.maven-bundle.version>5.1.9</dep.plugin.maven-bundle.version>
+        <dep.plugin.wagon-ssh.version>3.5.3</dep.plugin.wagon-ssh.version>
+        <dep.plugin.maven-project-info-reports.version>3.4.5</dep.plugin.maven-project-info-reports.version>
+        <dep.plugin.maven-pmd.version>3.21.2</dep.plugin.maven-pmd.version>
+        <dep.plugin.spotbugs.version>4.8.1.0</dep.plugin.spotbugs.version>
+        <dep.plugin.maven-jxr.version>3.3.1</dep.plugin.maven-jxr.version>
+
+        <dep.commons-lang3.version>3.17.0</dep.commons-lang3.version>
+        <dep.commons-collections4.version>4.5.0</dep.commons-collections4.version>
+        <dep.junit.version>5.13.2</dep.junit.version>
+        <dep.junit.platform.version>1.13.2</dep.junit.platform.version>
+        <dep.jruby.version>9.4.5.0</dep.jruby.version>
+        <dep.asciidoctorj.version>1.6.2</dep.asciidoctorj.version> <!-- Newer versions are compiled in Java 11 -->
+        <dep.asciidoctorj.diagram.version>1.5.18</dep.asciidoctorj.diagram.version>
+
+        <dep.groovy.version>3.0.25</dep.groovy.version>
+        <dep.checkstyle.tool.version>9.3</dep.checkstyle.tool.version> <dep.commons-text.version>1.13.1</dep.commons-text.version>
+        <dep.commons-beanutils.version>1.11.0</dep.commons-beanutils.version>
+        <dep.mockito.core.version>3.12.4</dep.mockito.core.version>
+        <dep.spock.core.version>2.3-groovy-3.0</dep.spock.core.version>
+        <dep.cglib.nodep.version>3.3.0</dep.cglib.nodep.version>
+
         <argLine>-Dfile.encoding=UTF-8</argLine>
-        <junit.version>5.13.2</junit.version>
-        <junit.platform.version>1.13.2</junit.platform.version>
-        <asciidoctor.maven.plugin.version>2.2.4</asciidoctor.maven.plugin.version>
-        <asciidoctorj.version>1.6.2</asciidoctorj.version>  <!-- Newer versions are compiled in Java 11 -->
-        <jruby.version>9.4.5.0</jruby.version>
-        <asciidoctorj.diagram.version>1.5.18</asciidoctorj.diagram.version>  <!-- Newer versions are compiled in Java 11 -->
-        <maven-jar-plugin.version>3.3.0</maven-jar-plugin.version>
-        <maven-enforcer-plugin.version>3.4.1</maven-enforcer-plugin.version>
     </properties>
 
     <licenses>
@@ -145,7 +166,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-jar-plugin</artifactId>
-                        <version>${maven-jar-plugin.version}</version>
+                        <version>${dep.plugin.maven-jar.version}</version>
                         <configuration>
                             <archive>
                                 <manifestEntries>
@@ -208,7 +229,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-enforcer-plugin</artifactId>
-                        <version>${maven-enforcer-plugin.version}</version>
+                        <version>${dep.plugin.maven-enforcer.version}</version>
                         <executions>
                             <execution>
                                 <id>enforce</id>
@@ -280,24 +301,24 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>${maven.surefire.version}</version>
+                    <version>${dep.plugin.maven-surefire.version}</version>
                     <dependencies>
                         <dependency>
                             <groupId>org.junit.jupiter</groupId>
                             <artifactId>junit-jupiter-engine</artifactId>
-                            <version>${junit.version}</version>
+                            <version>${dep.junit.version}</version>
                             <scope>runtime</scope>
                         </dependency>
                         <dependency>
                             <groupId>org.junit.vintage</groupId>
                             <artifactId>junit-vintage-engine</artifactId>
-                            <version>${junit.version}</version>
+                            <version>${dep.junit.version}</version>
                             <scope>runtime</scope>
                         </dependency>
                         <dependency>
                             <groupId>org.junit.platform</groupId>
                             <artifactId>junit-platform-engine</artifactId>
-                            <version>${junit.platform.version}</version>
+                            <version>${dep.junit.platform.version}</version>
                             <scope>runtime</scope>
                         </dependency>
                     </dependencies>
@@ -305,13 +326,13 @@
 
                 <plugin>
                     <artifactId>maven-assembly-plugin</artifactId>
-                    <version>${maven-assembly-plugin.version}</version>
+                    <version>${dep.plugin.maven-assembly.version}</version>
                 </plugin>
                 <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
                 <plugin>
                     <groupId>org.eclipse.m2e</groupId>
                     <artifactId>lifecycle-mapping</artifactId>
-                    <version>1.0.0</version>
+                    <version>${dep.plugin.m2e-lifecycle-mapping.version}</version>
                     <configuration>
                         <lifecycleMappingMetadata>
                             <pluginExecutions>
@@ -319,7 +340,7 @@
                                     <pluginExecutionFilter>
                                         <groupId>org.codehaus.gmavenplus</groupId>
                                         <artifactId>gmavenplus-plugin</artifactId>
-                                        <versionRange>3.0.2</versionRange>
+                                        <versionRange>${dep.plugin.gmavenplus.version}</versionRange>
                                         <goals>
                                             <goal>addTestSources</goal>
                                             <goal>generateTestStubs</goal>
@@ -334,7 +355,7 @@
                                     <pluginExecutionFilter>
                                         <groupId>org.apache.felix</groupId>
                                         <artifactId>maven-bundle-plugin</artifactId>
-                                        <versionRange>[5.1.9,)</versionRange>
+                                        <versionRange>[${dep.plugin.maven-bundle.version},)</versionRange>
                                         <goals>
                                             <goal>manifest</goal>
                                         </goals>
@@ -350,12 +371,12 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>3.3.1</version>
+                    <version>${dep.plugin.maven-checkstyle.version}</version>
                     <dependencies>
                         <dependency>
                             <groupId>com.puppycrawl.tools</groupId>
                             <artifactId>checkstyle</artifactId>
-                            <version>9.3</version>   <!-- newer versions do not support Java 8 -->
+                            <version>${dep.checkstyle.tool.version}</version> <!-- newer versions do not support Java 8 -->
                         </dependency>
                     </dependencies>
                 </plugin>
@@ -366,29 +387,29 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
-                <version>${maven.site.version}</version>
+                <version>${dep.plugin.maven-site.version}</version>
                 <dependencies>
                     <dependency>
                         <groupId>org.asciidoctor</groupId>
                         <artifactId>asciidoctor-maven-plugin</artifactId>
-                        <version>${asciidoctor.maven.plugin.version}</version>
+                        <version>${dep.plugin.asciidoctor-maven.version}</version>
                     </dependency>
                     <!-- Comment this section to use the default jruby artifact provided by the plugin -->
                     <dependency>
                         <groupId>org.jruby</groupId>
                         <artifactId>jruby-complete</artifactId>
-                        <version>${jruby.version}</version>
+                        <version>${dep.jruby.version}</version>
                     </dependency>
                     <!-- Comment this section to use the default AsciidoctorJ artifact provided by the plugin -->
                     <dependency>
                         <groupId>org.asciidoctor</groupId>
                         <artifactId>asciidoctorj</artifactId>
-                        <version>${asciidoctorj.version}</version>
+                        <version>${dep.asciidoctorj.version}</version>
                     </dependency>
                     <dependency>
                         <groupId>org.asciidoctor</groupId>
                         <artifactId>asciidoctorj-diagram</artifactId>
-                        <version>${asciidoctorj.diagram.version}</version>
+                        <version>${dep.asciidoctorj.diagram.version}</version>
                     </dependency>
                 </dependencies>
                 <configuration>
@@ -419,7 +440,7 @@
             <plugin>
                 <groupId>org.codehaus.gmavenplus</groupId>
                 <artifactId>gmavenplus-plugin</artifactId>
-                <version>3.0.2</version>
+                <version>${dep.plugin.gmavenplus.version}</version>
                 <configuration>
                     <testSources>
                         <testSource>
@@ -441,7 +462,7 @@
                     <dependency>
                         <groupId>org.codehaus.groovy</groupId>
                         <artifactId>groovy</artifactId>
-                        <version>3.0.25</version>
+                        <version>${dep.groovy.version}</version>
                         <exclusions>
                             <exclusion>
                                 <artifactId>junit-dep</artifactId>
@@ -463,7 +484,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>${dep.plugin.maven-compiler.version}</version>
                 <configuration>
                     <useIncrementalCompilation>true</useIncrementalCompilation>
                     <fork>true</fork>
@@ -485,7 +506,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>${dep.plugin.maven-source.version}</version>
                 <executions>
                     <execution>
                         <id>attach-sources</id>
@@ -499,7 +520,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>${maven.javadoc.version}</version>
+                <version>${dep.plugin.maven-javadoc.version}</version>
                 <configuration>
                     <doclint>none</doclint>
                     <source>8</source>
@@ -518,11 +539,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
-                        <configuration>
-                            <descriptorRefs>
-                                <descriptorRef>project</descriptorRef>
-                            </descriptorRefs>
-                        </configuration>
+                <configuration>
+                    <descriptorRefs>
+                        <descriptorRef>project</descriptorRef>
+                    </descriptorRefs>
+                </configuration>
             </plugin>
             <!--
                    gpg is required for Sonatype's publishing mechanism to central
@@ -530,7 +551,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.1.0</version>
+                <version>${dep.plugin.maven-gpg.version}</version>
                 <executions>
                     <execution>
                         <id>sign-artifacts</id>
@@ -544,7 +565,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>${maven-enforcer-plugin.version}</version>
+                <version>${dep.plugin.maven-enforcer.version}</version>
                 <executions>
                     <execution>
                         <id>enforce</id>
@@ -570,7 +591,7 @@
             <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
-                <version>5.1.9</version>
+                <version>${dep.plugin.maven-bundle.version}</version>
                 <extensions>true</extensions>
                 <executions>
                     <execution>
@@ -585,7 +606,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>${jacoco.version}</version>
+                <version>${dep.plugin.jacoco.version}</version>
                 <executions>
                     <execution>
                         <id>default-prepare-agent</id>
@@ -607,7 +628,7 @@
             <extension>
                 <groupId>org.apache.maven.wagon</groupId>
                 <artifactId>wagon-ssh</artifactId>
-                <version>3.5.3</version>
+                <version>${dep.plugin.wagon-ssh.version}</version>
             </extension>
         </extensions>
     </build>
@@ -616,17 +637,17 @@
             <dependency>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
-                <version>${maven.site.version}</version>
+                <version>${dep.plugin.maven-site.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
-                <version>${commons-lang3.version}</version>
+                <version>${dep.commons-lang3.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
-                <version>${junit.version}</version>
+                <version>${dep.junit.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -640,28 +661,28 @@
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-text</artifactId>
-            <version>1.13.1</version>
+            <version>${dep.commons-text.version}</version>
         </dependency>
         <dependency>
             <groupId>commons-beanutils</groupId>
             <artifactId>commons-beanutils</artifactId>
-            <version>1.11.0</version>
+            <version>${dep.commons-beanutils.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-collections4</artifactId>
-            <version>${commons-collections4.version}</version>
+            <version>${dep.commons-collections4.version}</version>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>3.12.4</version>
+            <version>${dep.mockito.core.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.spockframework</groupId>
             <artifactId>spock-core</artifactId>
-            <version>2.3-groovy-3.0</version>
+            <version>${dep.spock.core.version}</version>
             <scope>test</scope>
             <exclusions>
                 <exclusion>
@@ -673,7 +694,7 @@
         <dependency> <!-- enables mocking of classes (in addition to interfaces) -->
             <groupId>cglib</groupId>
             <artifactId>cglib-nodep</artifactId>
-            <version>3.3.0</version>
+            <version>${dep.cglib.nodep.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -702,12 +723,12 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
-                <version>${maven.site.version}</version>
+                <version>${dep.plugin.maven-site.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-project-info-reports-plugin</artifactId>
-                <version>3.4.5</version>
+                <version>${dep.plugin.maven-project-info-reports.version}</version>
                 <configuration>
                     <dependencyDetailsEnabled>false</dependencyDetailsEnabled>
                 </configuration>
@@ -715,7 +736,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.21.2</version>
+                <version>${dep.plugin.maven-pmd.version}</version>
                 <configuration>
                     <rulesets>
                         <ruleset>pmd-ruleset.xml</ruleset>
@@ -726,7 +747,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.3.1</version>
+                <version>${dep.plugin.maven-checkstyle.version}</version>
                 <configuration>
                     <suppressionsLocation>checkstyle-suppressions.xml</suppressionsLocation>
                     <suppressionsFileExpression>checkstyle.suppressions.file</suppressionsFileExpression>
@@ -743,7 +764,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>${maven.surefire.version}</version>
+                <version>${dep.plugin.maven-surefire.version}</version>
                 <configuration>
                     <goal>report-only</goal>
                 </configuration>
@@ -751,12 +772,12 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>${jacoco.version}</version>
+                <version>${dep.plugin.jacoco.version}</version>
             </plugin>
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.8.1.0</version>
+                <version>${dep.plugin.spotbugs.version}</version>
                 <configuration>
                     <excludeFilterFile>spotbugs-suppressions.xml</excludeFilterFile>
                 </configuration>
@@ -764,7 +785,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>${maven.javadoc.version}</version>
+                <version>${dep.plugin.maven-javadoc.version}</version>
                 <configuration>
                     <doclint>none</doclint>
                 </configuration>
@@ -772,7 +793,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jxr-plugin</artifactId>
-                <version>3.3.1</version>
+                <version>${dep.plugin.maven-jxr.version}</version>
             </plugin>
         </plugins>
     </reporting>
