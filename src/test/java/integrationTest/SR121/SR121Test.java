@@ -19,6 +19,7 @@ public class SR121Test {
     public void newlineEscapeCharacterIssue() {
         // Create a File object with the name of the text file to create.
         File csvFilePath = new File("my_text_file_with_content.txt");
+        csvFilePath.deleteOnExit();
 
 // Try to create the file. If the file already exists, it will be overwritten.
         try (FileWriter writer = new FileWriter(csvFilePath)) {
