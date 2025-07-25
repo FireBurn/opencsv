@@ -40,7 +40,7 @@
         <dep.plugin.spotbugs.version>4.8.1.0</dep.plugin.spotbugs.version>
         <dep.plugin.maven-jxr.version>3.3.1</dep.plugin.maven-jxr.version>
 
-        <dep.commons-lang3.version>3.17.0</dep.commons-lang3.version>
+        <dep.commons-lang3.version>3.18.0</dep.commons-lang3.version>
         <dep.commons-collections4.version>4.5.0</dep.commons-collections4.version>
         <dep.junit.version>5.13.2</dep.junit.version>
         <dep.junit.platform.version>1.13.2</dep.junit.platform.version>
