@@ -166,7 +166,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-jar-plugin</artifactId>
-                        <version>${dep.plugin.maven-jar.version}</version>
                         <configuration>
                             <archive>
                                 <manifestEntries>
@@ -209,7 +208,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-jar-plugin</artifactId>
-                        <version>${maven-jar-plugin.version}</version>
                         <configuration>
                             <archive>
                                 <manifestEntries>
@@ -379,6 +377,11 @@
                             <version>${dep.checkstyle.tool.version}</version> <!-- newer versions do not support Java 8 -->
                         </dependency>
                     </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>${dep.plugin.maven-jar.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
