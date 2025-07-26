@@ -2,12 +2,14 @@ package com.opencsv;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RFC4180ParserTest {
 
@@ -32,5 +34,13 @@ public class RFC4180ParserTest {
         parser.parseToLine(values, true, stringBuilder);
 
         assertEquals(parse1, stringBuilder.toString());
+    }
+
+    @Test
+    @DisplayName("handling of an empty string")
+    public void testEmptyString() throws IOException {
+        String[] nextLine = parser.parseLineMulti("");
+        assertEquals(1, nextLine.length);
+        assertTrue(nextLine[0].isEmpty());
     }
 }

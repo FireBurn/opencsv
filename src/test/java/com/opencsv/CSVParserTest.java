@@ -986,4 +986,13 @@ public class CSVParserTest {
 
         }
     }
+
+    @Test
+    @DisplayName("handling of an empty string")
+    public void testEmptyString() throws IOException {
+        csvParser = new CSVParser();
+        String[] nextLine = csvParser.parseLineMulti("");
+        assertEquals(1, nextLine.length);
+        assertTrue(nextLine[0].isEmpty());
+    }
 }

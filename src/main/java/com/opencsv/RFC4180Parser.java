@@ -114,7 +114,12 @@ public class RFC4180Parser extends AbstractCSVParser {
     }
 
     private String[] tokenizeStringIntoArray(String nextLine) {
-        return StringUtils.splitPreserveAllTokens(nextLine, separator);
+        String[] tokenizedLine = StringUtils.splitPreserveAllTokens(nextLine, separator);
+        if (tokenizedLine != null && tokenizedLine.length == 0) {
+            tokenizedLine = new String[1];
+            tokenizedLine[0] = "";
+        }
+        return tokenizedLine;
     }
 
     private String[] handleEmptySeparators(String[] strings) {
