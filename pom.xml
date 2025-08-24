@@ -42,6 +42,7 @@
 
         <dep.commons-lang3.version>3.18.0</dep.commons-lang3.version>
         <dep.commons-collections4.version>4.5.0</dep.commons-collections4.version>
+        <dep.commons-io.version>2.20.0</dep.commons-io.version>
         <dep.junit.version>5.13.2</dep.junit.version>
         <dep.junit.platform.version>1.13.2</dep.junit.platform.version>
         <dep.jruby.version>9.4.5.0</dep.jruby.version>
@@ -680,6 +681,12 @@
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <version>${dep.mockito.core.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>${dep.commons-io.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
